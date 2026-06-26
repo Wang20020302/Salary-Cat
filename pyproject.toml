@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "salary-cat"
+version = "0.1.0"
+description = "月薪喵 (Salary Cat) 终端动画小玩具 - 在终端以 ANSI TrueColor 半块字符渲染 GIF 动画"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+authors = [
+    { name = "月薪喵 Contributors" },
+]
+dependencies = [
+    # 收紧到 >=10.4.0:包含 CVE-2023-44271/50447、CVE-2024-28219/35195/3552 的修复
+    "Pillow>=10.4.0",
+]
+
+[project.optional-dependencies]
+test = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+]
+build = [
+    "pyinstaller>=6.0",
+]
+
+[project.scripts]
+salary-cat = "salary_cat.app:main"
+
+[project.urls]
+Homepage = "https://github.com/Einswen/SalaryCat"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+# 把 PowerShell 播放脚本打进 wheel / sdist / PyInstaller bundle
+salary_cat = ["scripts/*.ps1"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --strict-markers --tb=short"
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
